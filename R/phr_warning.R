@@ -17,7 +17,7 @@ phr_warning <- function(message, type = "Warning", origin = NULL, hint = NULL) {
     message,
     if (!is.null(hint)) paste0("\n \u2022 Hint: ", hint) else ""
   )
-  # phr_log("warning", full_msg, origin)
+  phr_log("warning", full_msg, origin, hint)
   phr_notify(full_msg, type = "warning")
   invisible(NULL)
 }
