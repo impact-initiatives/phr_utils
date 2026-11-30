@@ -86,10 +86,12 @@ phr_try <- function(expr,
         }
       }
 
-      # Log the failure
-      # phr_log("error", msg, full_origin)
+      # warn/abort are logged by phr_warning()/phr_error(); only the
+      # returned failure needs logging here.
+      if (identical(on_error, "return")) {
+        phr_log("error", msg, full_origin, hint, source = "try_return")
+      }
 
-      # Act according to user preference
       switch(
         on_error,
         warn = phr_warning(msg, origin = full_origin %||% "phr_try", hint = hint),

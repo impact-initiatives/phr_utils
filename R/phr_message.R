@@ -17,7 +17,9 @@ phr_message <- function(message, origin = NULL) {
     if (!is.null(origin)) paste0("In `", origin, "`: ") else "",
     message
   )
-  # phr_log("message", full_msg, origin)
+  if (isTRUE(getOption("phrutils.log_messages", FALSE))) {
+    phr_log("info", full_msg, origin, source = "message")
+  }
   phr_notify(full_msg, type = "message")
   invisible(NULL)
 }

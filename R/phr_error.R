@@ -20,7 +20,7 @@ phr_error <- function(message, type = "Error", origin = NULL, hint = NULL) {
     if (!is.null(hint)) paste0("\n \u2022 Hint: ", hint) else ""
   )
 
-  # phr_log("error", full_msg, origin)
+  phr_log("error", full_msg, origin, hint)
 
   if (requireNamespace("shiny", quietly = TRUE) && shiny::isRunning()) {
     phr_showNotification(full_msg, type = "error")
